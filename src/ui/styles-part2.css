@@ -1,0 +1,219 @@
+.bit-rows {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.25rem;
+  font-family: var(--mono); font-size: 0.75rem;
+}
+.bit-row {
+  display: flex; gap: 0.35rem; padding: 0.2rem 0.35rem;
+  background: var(--bg-elevated); border-radius: 4px;
+}
+.bit-idx { color: var(--text-muted); min-width: 2.5rem; }
+.bit-out { color: var(--success); }
+.diff-list, .diff-bits {
+  margin-top: 0.5rem; max-height: 16rem; overflow: auto;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0.4rem 0.6rem;
+}
+.diff-row { margin: 0.15rem 0; }
+
+/* Computational workbench labs */
+.sha256-lab, .computer-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem 1.25rem;
+  max-width: 1100px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+.lab-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+.lab-panel .panel-title {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  align-items: center;
+}
+.digest-hex {
+  font-size: 0.95rem;
+  word-break: break-all;
+  padding: 0.4rem 0;
+  color: var(--success);
+}
+.inspect-out {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.sha256-lab textarea, .computer-lab textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  resize: vertical;
+}
+.sha256-lab select, .computer-lab select {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.4rem;
+}
+
+/* —— Hardware observability (0.5.0) —— */
+.hardware-view { margin-top: 0.75rem; }
+.hw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .hw-layout { grid-template-columns: 1fr; }
+}
+.hw-schematic-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+  overflow: auto;
+}
+.hw-svg { display: block; max-width: 100%; height: auto; }
+.hw-box { fill: var(--bg-elevated, #1a1f2b); stroke: var(--border); stroke-width: 1.2; }
+.hw-chip { fill: #243044; stroke: #5b7cfa; stroke-width: 1; cursor: pointer; }
+.hw-reg.hw-selected .hw-chip,
+.hw-region.hw-selected .hw-box { stroke: #f0c14a; stroke-width: 2; }
+.hw-label { fill: var(--text-muted, #9aa4b2); font-size: 11px; font-family: system-ui, sans-serif; }
+.hw-chip-label { fill: #c5d0e0; font-size: 10px; font-family: var(--mono, monospace); }
+.hw-chip-val { fill: #8fd3ff; font-size: 9px; font-family: var(--mono, monospace); }
+.hw-state { fill: #f0c14a; font-size: 13px; font-family: var(--mono, monospace); font-weight: 600; }
+.hw-active { fill: #7ddea2; font-size: 12px; font-family: var(--mono, monospace); }
+.hw-caption { fill: var(--text-muted, #9aa4b2); font-size: 9px; font-family: system-ui, sans-serif; }
+.hw-detail-body { max-height: 320px; overflow: auto; font-size: 0.75rem; }
+.hw-mem-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+.hw-mem-cell {
+  font-family: var(--mono, monospace);
+  font-size: 0.7rem;
+  padding: 0.15rem 0.35rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+}
+.hw-mem-cell.hw-mem-hot {
+  border-color: #f0c14a;
+  color: #f0c14a;
+}
+.hw-mem-title { font-size: 0.8rem; margin: 0.35rem 0; color: var(--text-muted); }
+.hw-op-list { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
+.hw-host { margin-top: 0.5rem; }
+
+/* ---- Media Decoder lab ---- */
+.media-lab {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 0 1rem;
+}
+.media-toolbar { flex-shrink: 0; }
+.media-dropzone {
+  margin: 0.75rem var(--header-pad-x) 0.5rem;
+  padding: 1.25rem 1rem;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: var(--touch-min);
+  touch-action: manipulation;
+}
+.media-dropzone:hover, .media-dropzone-active {
+  border-color: var(--accent);
+  background: var(--bg-panel);
+}
+.media-drop-label { font-weight: 560; margin-bottom: 0.25rem; }
+.media-drop-hint { color: var(--text-muted); font-size: 0.78rem; }
+.media-status {
+  padding: 0.35rem var(--header-pad-x);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.media-status-ok { color: var(--success); }
+.media-status-err { color: var(--error); }
+.media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem var(--header-pad-x) 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .media-grid { grid-template-columns: 1fr; }
+}
+.media-preview-body {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.media-preview-img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.media-preview-placeholder {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  padding: 1rem;
+  text-align: center;
+}
+.media-info-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.85rem;
+  margin: 0;
+  font-size: 0.8rem;
+}
+.media-info-list dt { color: var(--text-muted); margin: 0; }
+.media-info-list dd { margin: 0; font-family: var(--mono); }
+.media-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
