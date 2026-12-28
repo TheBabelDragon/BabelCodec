@@ -1,35 +1,41 @@
 /**
  * BabelCodec UI entry — offline local bundle.
- * Reassembles segmented source (app-seg-*.js) into a blob module so the
- * full application ships without CDN and stays under commit size limits.
- * Relative imports are rewritten against this file's URL.
+ * Inflates zlib-compressed application source from local app-z0/z1 modules.
+ * No CDN or network required at startup.
  */
-import { s as s0 } from './app-seg-0.js';
-import { s as s1 } from './app-seg-1.js';
-import { s as s2 } from './app-seg-2.js';
-import { s as s3 } from './app-seg-3.js';
-import { s as s4 } from './app-seg-4.js';
-import { s as s5 } from './app-seg-5.js';
+import { b64 as b0 } from './app-z0.js';
+import { b64 as b1 } from './app-z1.js';
 
-const segments = [s0, s1, s2, s3, s4, s5];
-const source = segments.join('');
+function b64ToU8(s) {
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function inflateZlib(u8) {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('DecompressionStream not available');
+  }
+  const ds = new DecompressionStream('deflate');
+  const stream = new Blob([u8]).stream().pipeThrough(ds);
+  const ab = await new Response(stream).arrayBuffer();
+  return new TextDecoder().decode(ab);
+}
 
 const base = import.meta.url;
 function rewriteImports(src) {
   return src.replace(/from\s+(['"])([^'"]+)\1/g, (match, q, spec) => {
     if (/^(https?:|data:|blob:)/i.test(spec)) return match;
-    try {
-      const abs = new URL(spec, base).href;
-      return 'from ' + q + abs + q;
-    } catch {
-      return match;
-    }
+    try { return 'from ' + q + new URL(spec, base).href + q; }
+    catch { return match; }
   });
 }
 
+const bytes = b64ToU8(b0 + b1);
+const source = await inflateZlib(bytes);
 const code = rewriteImports(source);
-const blob = new Blob([code], { type: 'text/javascript' });
-const url = URL.createObjectURL(blob);
+const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
 import(url).catch((err) => {
   console.error('BabelCodec failed to load local application module', err);
   const d = document.getElementById('diagnostics');
