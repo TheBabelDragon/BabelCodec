@@ -1,1 +1,1 @@
-export const b64 = "PLACEHOLDER_PART2";
+PLACEHOLDER
