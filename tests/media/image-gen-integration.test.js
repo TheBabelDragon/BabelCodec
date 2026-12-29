@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { inflateSync } from 'node:zlib';
 
 import {
   clearJobs,
@@ -43,11 +44,24 @@ describe('Image Studio navigation registration', () => {
     assert.match(src, /buildGeneratePanel/);
   });
 
-  it('app.js mounts media lab independently', () => {
-    const src = readFileSync(join(root, 'src/ui/app.js'), 'utf8');
+  it('app.js mounts media lab independently (offline source)', () => {
+    // Support both monolithic app.js and offline zlib-segment loader.
+    const loader = readFileSync(join(root, 'src/ui/app.js'), 'utf8');
+    let src = loader;
+    if (/app-z0\.js/.test(loader) && /inflateZlib|DecompressionStream/.test(loader)) {
+      const parts = [0, 1, 2].map((i) => {
+        const m = readFileSync(join(root, `src/ui/app-z${i}.js`), 'utf8').match(/"([^"]+)"/);
+        assert.ok(m, `app-z${i}.js must export b64 segment`);
+        return m[1];
+      });
+      src = inflateSync(Buffer.from(parts.join(''), 'base64')).toString('utf8');
+      assert.ok(src.length > 20000, 'inflated offline app source must be complete');
+    }
     assert.match(src, /createMediaLab/);
     assert.match(src, /viewMedia/);
     assert.match(src, /name !== 'media'/);
+    assert.match(src, /transitionToTextInput/);
+    assert.match(src, /inputGeneration/);
   });
 });
 
